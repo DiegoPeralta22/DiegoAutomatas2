@@ -31,11 +31,19 @@ public class Arbol {
     HashMap<String,String> erroresSemanticos;
     HashMap<String,String> producciones;
         int paso = 0;
-        
+     
+        public String emu86;
         
         //1ro Julio 
         ArrayList <String> reglasEjecutadas;
     public Arbol(){
+        emu86 = ";Peralta perez Lu Diego\n"+
+                 ".MODEL SMALL"+
+                ".Stack"+
+                "Data";
+        
+        
+        
         reglasEjecutadas = new  ArrayList<String> ();//1ro Julio
         
         tablaSimbolos = new HashMap();

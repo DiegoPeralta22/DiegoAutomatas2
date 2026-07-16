@@ -93,7 +93,7 @@ String token;
     
     public Nodo crear (String expresion){
         //1. Considerar la expesiión como un conjunto de tokens
-    
+  
         //0 inicializa r valor para mulitple ejcucione 
         paso=0;
         //investigar la clase stringTokenizer
@@ -112,6 +112,9 @@ String token;
             }else if (!aritmeticos.contains(token)){//no esun operador aritmetico 
                 //6. Extraer .de la pila de términao que estaban 
                 ArbolNodo.push(new Nodo(token));
+           
+                
+                
                 paso++;
                String regla ="T.nodo = new HOja(id<"+token+">,id.entrada_"+token+")";
                reglasEjecutadas.add("p"+paso+""+regla);

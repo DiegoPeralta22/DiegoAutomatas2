@@ -54,6 +54,10 @@ public class Nodo {
         return lugar;
     }
 
+    public Nodo getDerecho() {
+        return derecho;
+    }
+
     public void setDato(String dato) {
         this.dato = dato;
     }
@@ -76,6 +80,10 @@ public class Nodo {
 
     public void setLugar(String lugar) {
         this.lugar = lugar;
+    }
+
+    void setCodigo(String a_) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
 }
