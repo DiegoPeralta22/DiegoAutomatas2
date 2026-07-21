@@ -37,6 +37,7 @@ public class ArbolIA {
     HashMap<String,String> tablaSimbolos;
     HashMap<String,String> erroresSemanticos;
     HashMap<String,String> producciones;
+    ArrayList<String[]> tripletas;
         int paso = 0;
     String reglaSemantica;   
         
@@ -52,10 +53,11 @@ public class ArbolIA {
         
         
         reglasEjecutadas = new  ArrayList<String> ();//1ro Julio
-        
+      
         tablaSimbolos = new HashMap();
        erroresSemanticos = new HashMap();
        producciones = new HashMap();
+       tripletas = new ArrayList<String[]>();
        reglaSemantica ="";
        r ="";
        ArbolNodo = new Stack<Nodo>();
@@ -66,7 +68,9 @@ public class ArbolIA {
  public HashMap<String, String> getTablaSimbolos() {
     return this.tablaSimbolos;
 }
-    public String getReglasEjecutadas(){
+ 
+
+ public String getReglasEjecutadas(){
        String reglasE="";
         for (int i = 0; i<reglasEjecutadas.size(); i++) {
            System.out.println("Reglas ejecutadas"+
@@ -85,7 +89,7 @@ public class ArbolIA {
     }//regreza valex
     
     public void guardar(){
-       if (ArbolNodo.size() < 2||caracter.empty()  ) return;
+      /* if (ArbolNodo.size() < 2||caracter.empty()  ) return;
        paso++;
        r = "r" + paso;
         Nodo izquierdo = ArbolNodo.pop();
@@ -96,7 +100,23 @@ public class ArbolIA {
         
         String reglaE = "E.nodo = new Nodo(" + operador +",E1.nodo,T.nodo";
         reglasEjecutadas.add("p"+ paso + " " + reglaE);
-        
+        */
+      
+      if (ArbolNodo.size() < 2 || caracter.empty()) return;
+   paso++;
+   r = "r" + paso;
+    Nodo izquierdo = ArbolNodo.pop();
+    Nodo derecho = ArbolNodo.pop();
+    String operador = caracter.pop();
+    
+    ArbolNodo.push(new Nodo(derecho, operador, izquierdo));
+    
+    String reglaE = "E.nodo = new Nodo(" + operador + ",E1.nodo,T.nodo";
+    reglasEjecutadas.add("p" + paso + " " + reglaE);
+    
+    // --- nuevo: registrar la tripleta ---
+    tripletas.add(new String[]{ operador, derecho.getDato(), izquierdo.getDato() });
+
     }//guardar
     
     public Nodo crear(String expresion){
@@ -196,6 +216,14 @@ for (String clave : tablaSimbolos.keySet()) {
 }//nuevo 
         return raiz;
     }//crear
+
+    public ArrayList<String[]> getTripletas() {
+        return tripletas;
+    }
+
+    public void setTripletas(ArrayList<String[]> tripletas) {
+        this.tripletas = tripletas;
+    }
     
     
     private int obtenerPrioridad(String operador){

@@ -6,12 +6,14 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URI;
+import java.util.ArrayList;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import javax.swing.JColorChooser;
 import javax.swing.JOptionPane;
 import static javax.swing.JOptionPane.showMessageDialog;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -22,6 +24,8 @@ import static javax.swing.JOptionPane.showMessageDialog;
  * @author bobal
  */
 public class Frrameinterfaz extends javax.swing.JFrame {
+       FrameTripletas frameTripletas;
+    
     String nPolaca;
     JFrame ventana;
     int temp;
@@ -30,9 +34,17 @@ public class Frrameinterfaz extends javax.swing.JFrame {
     int Contador;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Frrameinterfaz.class.getName());
     FrameCuadruplos cuadruplos;
+private ArrayList<String[]> tripletas = new ArrayList<>();
+
+        
+public ArrayList<String[]> getTripletas() {
+    return this.tripletas;
+}
     /**
      * Creates new form Frrameinterfaz
      */
+    
+    
     public Frrameinterfaz() {
         initComponents();
         nPolaca="";
@@ -628,7 +640,8 @@ PanelArbol panel = new PanelArbol(
  cuadruplos = new FrameCuadruplos(arbolExpresion);
 cuadruplos.setVisible(true);
 
-
+frameTripletas = new FrameTripletas(arbol.getTripletas());
+frameTripletas.setVisible(true);
 
 Color colorNodo = Color.BLUE;
 int radioNodo = 30;
@@ -652,8 +665,15 @@ String finalEmu  = arbol.emu86+this.emuLocal;
 finalEmu+= "\n Mov ax,4c00h \n" + "int 21h \n end";
 
 showMessageDialog(null,finalEmu);
-
-
+ 
+  FrameDescripcion ventanaIntermedio = new FrameDescripcion();
+    ventanaIntermedio.setVisible(true);
+    
+    
+    
+  
+    
+    
 Contador++;
 generarEmusm(arbol.emu86,Contador);
 sonido();
