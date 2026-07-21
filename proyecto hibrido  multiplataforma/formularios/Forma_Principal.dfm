@@ -1531,7 +1531,7 @@ object FormaPrincipal: TFormaPrincipal
     end
     object BitBtn1: TBitBtn
       Left = 288
-      Top = 10
+      Top = 7
       Width = 234
       Height = 238
       Caption = 'arbol e'
@@ -9649,6 +9649,7 @@ object FormaPrincipal: TFormaPrincipal
         0000}
       Layout = blGlyphTop
       TabOrder = 4
+      OnClick = BitBtn4Click
     end
     object BitBtn5: TBitBtn
       Left = 296

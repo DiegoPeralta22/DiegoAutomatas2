@@ -26,6 +26,7 @@ type
     procedure BitBtn3Click(Sender: TObject);
     procedure BitBtn2Click(Sender: TObject);
     procedure BitBtn5Click(Sender: TObject);
+    procedure BitBtn4Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -67,6 +68,15 @@ begin
            ShellExecute(FormaLCD.handle,nil,pChar('https://github.com/GermancitoDiaz/LosCariOsos'),nil,nil,SW_SHOWNORMAL);
   except
          showMessage('No abre el repo');
+  end;
+end;
+
+procedure TFormaPrincipal.BitBtn4Click(Sender: TObject);
+begin
+    try
+         ShellExecute(FormaLCD.handle,nil,pChar('https://drive.google.com/file/d/14gE6Yq7ZtjJtXLqnNCRHcbCMWs0C7S5p/view?usp=sharing'),nil,nil,SW_SHOWNORMAL);
+  except
+        showMessage('No se ha encontrado el debate ');
   end;
 end;
 
