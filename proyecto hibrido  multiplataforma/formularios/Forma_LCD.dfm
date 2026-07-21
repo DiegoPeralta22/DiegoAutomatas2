@@ -3987,7 +3987,7 @@ object FormaLCD: TFormaLCD
       Left = 136
       Top = 80
       Width = 434
-      Height = 49
+      Height = 45
       TabOrder = 1
     end
     object memoAsm: TMemo
@@ -3996,7 +3996,8 @@ object FormaLCD: TFormaLCD
       Width = 225
       Height = 292
       Lines.Strings = (
-        '<GENERADOR DE '
+        '<GENERADOR '
+        'DE '
         'LCD -Emu8086>')
       TabOrder = 2
     end
