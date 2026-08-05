@@ -1,0 +1,1 @@
+Proyecto académico de generación de código intermedio: construcción de árboles de sintaxis (AST) y representación en código de tres direcciones (tripletas y cuádruplas), con traducción a ensamblador probada en emu8086 y Dolphy. Desarrollado en Pascal.
